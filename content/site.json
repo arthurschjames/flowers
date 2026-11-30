@@ -1,0 +1,5 @@
+{
+  "_help": "Site-wide settings. formsAccessKey is the Web3Forms access key that emails inquiry-form submissions to Margaret (get one free at web3forms.com). Leave empty and the forms show an 'email us instead' message.",
+  "formsAccessKey": "",
+  "inquiryEmail": "margaret@twolipsfloral.com"
+}

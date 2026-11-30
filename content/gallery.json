@@ -1,0 +1,177 @@
+{
+  "_help": "Gallery photos, shown top to bottom in this order. Each 'file' is in photos/gallery/. Add a short 'alt' description of each photo for accessibility.",
+  "photos": [
+    {
+      "file": "1.1.JPG",
+      "alt": ""
+    },
+    {
+      "file": "1.JPG",
+      "alt": ""
+    },
+    {
+      "file": "IMG_0403.png",
+      "alt": ""
+    },
+    {
+      "file": "3.JPG",
+      "alt": ""
+    },
+    {
+      "file": "4.JPG",
+      "alt": ""
+    },
+    {
+      "file": "5.JPG",
+      "alt": ""
+    },
+    {
+      "file": "61.JPG",
+      "alt": ""
+    },
+    {
+      "file": "6.JPG",
+      "alt": ""
+    },
+    {
+      "file": "IMG_1304.png",
+      "alt": ""
+    },
+    {
+      "file": "81.JPG",
+      "alt": ""
+    },
+    {
+      "file": "8.JPG",
+      "alt": ""
+    },
+    {
+      "file": "9.JPG",
+      "alt": ""
+    },
+    {
+      "file": "101.JPG",
+      "alt": ""
+    },
+    {
+      "file": "10.JPG",
+      "alt": ""
+    },
+    {
+      "file": "12.JPG",
+      "alt": ""
+    },
+    {
+      "file": "13.JPG",
+      "alt": ""
+    },
+    {
+      "file": "14.JPG",
+      "alt": ""
+    },
+    {
+      "file": "16.JPG",
+      "alt": ""
+    },
+    {
+      "file": "17.JPG",
+      "alt": ""
+    },
+    {
+      "file": "19.JPG",
+      "alt": ""
+    },
+    {
+      "file": "20.JPG",
+      "alt": ""
+    },
+    {
+      "file": "21.JPG",
+      "alt": ""
+    },
+    {
+      "file": "22.JPG",
+      "alt": ""
+    },
+    {
+      "file": "23.JPG",
+      "alt": ""
+    },
+    {
+      "file": "EE07112D-1114-4E91-A622-7704B890DCB5.JPG",
+      "alt": ""
+    },
+    {
+      "file": "44505D78-4183-47D1-8BBF-12F2E1D648E3.JPG",
+      "alt": ""
+    },
+    {
+      "file": "ED8FEA41-80AA-4D77-8363-E75CB5F12233.JPG",
+      "alt": ""
+    },
+    {
+      "file": "91C2E16B-5C49-43F9-9C07-BC5384D6571E.JPG",
+      "alt": ""
+    },
+    {
+      "file": "E4237B43-3FA4-43F1-8934-604ECD0DBF48.JPG",
+      "alt": ""
+    },
+    {
+      "file": "9EC0C3CA-0952-4250-887B-0B5212F658DF.JPG",
+      "alt": ""
+    },
+    {
+      "file": "415D5706-A80C-48C2-854E-01435655D176.JPG",
+      "alt": ""
+    },
+    {
+      "file": "CEB670D7-E6B1-41B3-A39D-0B3111014443.JPG",
+      "alt": ""
+    },
+    {
+      "file": "C95DD949-EA30-4FDB-BDC8-60B4CD2A5C79.JPG",
+      "alt": ""
+    },
+    {
+      "file": "DA6EB62A-A556-488B-B989-C26DCC3C06E0.poster.JPG",
+      "alt": ""
+    },
+    {
+      "file": "IMG_0110.png",
+      "alt": ""
+    },
+    {
+      "file": "D372BD2E-A60C-49DF-8BD0-B5372C41A9D0.poster.JPG",
+      "alt": ""
+    },
+    {
+      "file": "CD02FEF4-9404-4B12-814A-D8B0D0CA59C0_4_5005_c.jpeg",
+      "alt": ""
+    },
+    {
+      "file": "99C8BCDE-4551-4539-AD21-97B40DF0C2D2.poster.JPG",
+      "alt": ""
+    },
+    {
+      "file": "A9E21B50-9F5C-4813-B427-4D0228B1A551.poster.JPG",
+      "alt": ""
+    },
+    {
+      "file": "FullSizeRender.png",
+      "alt": ""
+    },
+    {
+      "file": "6D60B551-F688-4EBB-8E21-EE47CC920B56.png",
+      "alt": ""
+    },
+    {
+      "file": "AA688C7A-1F9F-4B55-AEEF-923D2DD2049F.JPG",
+      "alt": ""
+    },
+    {
+      "file": "670AC95E-D0EE-4B4A-9CAF-6F2B78E894D3.JPG",
+      "alt": ""
+    }
+  ]
+}
