@@ -2,31 +2,35 @@
 
 ## Now
 
-**Go live on twolipsfloral.com.** Site is staged on Vercel. Before DNS moves:
-1. Get a Web3Forms access key for margaret@twolipsfloral.com (web3forms.com,
-   free, emailed to her) and put it in `content/site.json` → `formsAccessKey`.
-   Test all three forms on the preview.
-2. Add the domain to the Vercel project; at the registrar set the apex A
-   record and `www` CNAME to the values Vercel shows. Change records only,
-   not nameservers (keep email/MX intact). Lower TTL a day ahead.
-3. Keep Webflow live until the new site is verified; then cancel its plan.
+**Turn on the gallery editor (`/admin`).**
+1. Add `ADMIN_PASSWORD` and `GITHUB_TOKEN` in Vercel (see README, "Gallery
+   editor") and redeploy.
+2. Margaret signs in on her phone, adds one photo, and publishes. Check the
+   photo shows on the site about two minutes later.
 
 ## Next up
 
-- Connect Margaret's AI (Meta Muse) for natural-language edits: test the
-  built-in GitHub connector; if it cannot commit/open PRs, build a small MCP
-  connector on this Vercel project with narrow tools (add photos, edit text,
-  list content).
-- Private photo-upload page so she can add photos from her phone without git.
-- Absolute `og:image` URL once the domain is live (link previews).
+- Text in the editor: move the editable wording (About, delivery note,
+  subscription blurb, prices) into `content/`, and show it as plain fields on
+  `/admin`.
+- Absolute `og:image` URL now that the domain is live (link previews).
+- Cancel the Webflow plan once nothing depends on it.
+- Optional: connect Margaret's AI (Meta Muse) for natural-language edits. The
+  editor's server functions are the natural base for a small connector.
 
 ## Backlog
 
-- Pull form prices/options into `content/site.json` so they are data, not HTML.
 - Move remaining Webflow `two-lips.js` interactions to plain JS (drops ~200 KB).
+- A second sign-in factor or a rate limit for `/admin` if the password is ever
+  shared more widely.
 
 ## Shipped
 
+- 2026-12-27: Gallery editor at `/admin`: add, describe, reorder and remove
+  photos from a phone, publishing straight to the live site.
+- 2026-12-27: Live on `www.twolipsfloral.com`. `twolipsfloral.com`,
+  `twolipsfloral.co` and `www.twolipsfloral.co` redirect to it.
+- 2026-12-26: Inquiry forms send through Web3Forms (key in `content/site.json`).
 - 2026-11-30: Rebuilt from the Webflow export as a static site: gallery driven
   by `content/gallery.json` with build-time image resizing; jQuery and
   sketch.js self-hosted; lightbox images served locally instead of Webflow's
@@ -34,5 +38,9 @@
 
 ## Session log
 
+- 2026-12-27: Domain cutover done. Built the gallery editor (`src/admin/`,
+  `api/`); tested end to end against a stand-in for GitHub, not yet against
+  the real one. Pending: the two Vercel settings, then a real test.
+- 2026-12-26: Web3Forms key added; all three forms tested on the live site.
 - 2026-11-30: Initial import and rebuild from Webflow export (175 files).
   Staged on Vercel. Pending: forms key, domain cutover, Muse connection.

@@ -2,6 +2,7 @@
 //  - copies src/ (the page, styles, fonts, scripts, fixed images)
 //  - resizes every photo listed in content/gallery.json into web sizes
 //  - writes the gallery and forms settings into index.html
+//  - writes admin/thumbs.json so the /admin editor can show small previews
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -23,6 +24,7 @@ const site = readJson('content/site.json');
 
 const seen = new Set();
 const cards = [];
+const thumbs = {};
 for (const photo of photos) {
   const file = path.join(root, 'photos/gallery', photo.file);
   if (!existsSync(file)) throw new Error(`content/gallery.json lists "${photo.file}" but photos/gallery/${photo.file} does not exist`);
@@ -43,6 +45,7 @@ for (const photo of photos) {
     variants.push({ w, out });
   }
   const big = variants[variants.length - 1];
+  thumbs[photo.file] = '/' + variants[0].out;
   const small = variants.find((v) => v.w >= 1000) ?? big;
   const h = Math.round((h0 * big.w) / w0);
   const lightbox = JSON.stringify({ items: [{ url: big.out, type: 'image', width: big.w, height: h, fileName: path.basename(big.out) }], group: 'gallery' });
@@ -60,4 +63,6 @@ html = html.replace(
   `<script>window.TWOLIPS_FORMS = ${JSON.stringify({ accessKey: site.formsAccessKey || '', email: site.inquiryEmail })};</script>`
 );
 writeFileSync(path.join(dist, 'index.html'), html);
+mkdirSync(path.join(dist, 'admin'), { recursive: true });
+writeFileSync(path.join(dist, 'admin/thumbs.json'), JSON.stringify(thumbs));
 console.log(`Built ${cards.length} gallery photos into dist/`);
