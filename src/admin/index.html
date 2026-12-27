@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gallery editor · Two Lips Floral</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="/admin/admin.css" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Two Lips Floral</a>
+    <button id="sign-out" class="link" type="button" hidden>Sign out</button>
+  </header>
+
+  <!-- Shown while the page finds out whether you are signed in -->
+  <main id="view-loading" class="narrow">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <main id="view-setup" class="narrow" hidden>
+    <h1>Gallery editor</h1>
+    <p>The editor is not set up yet. Arthur needs to add two settings in Vercel: <code>ADMIN_PASSWORD</code> and <code>GITHUB_TOKEN</code>.</p>
+  </main>
+
+  <main id="view-sign-in" class="narrow" hidden>
+    <h1>Gallery editor</h1>
+    <form id="sign-in-form">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Sign in</button>
+      <p id="sign-in-error" class="error" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <main id="view-editor" hidden>
+    <div class="intro">
+      <h1>Gallery</h1>
+      <p class="muted">The site shows these photos in this order. Hold a photo and drag it to move it.</p>
+      <label class="primary add" for="add-photos">Add photos</label>
+      <input id="add-photos" type="file" accept="image/*" multiple hidden>
+    </div>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+    <ul id="grid" class="grid"></ul>
+
+    <div class="bar">
+      <p id="summary" class="summary">No changes</p>
+      <button id="publish" class="primary" type="button" disabled>Publish</button>
+    </div>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="frame">
+        <img alt="" loading="lazy" draggable="false">
+        <span class="badge" hidden>New</span>
+        <button class="remove" type="button" aria-label="Remove this photo" title="Remove">×</button>
+        <button class="undo" type="button" hidden>Removed · Undo</button>
+      </div>
+      <input class="alt" type="text" maxlength="300" placeholder="Describe this photo" aria-label="Photo description">
+    </li>
+  </template>
+
+  <script src="/admin/vendor/Sortable-1.15.6.min.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

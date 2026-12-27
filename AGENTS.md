@@ -14,6 +14,11 @@ safe and exactly what she asked for.
   `dist/`. Vercel runs this automatically on every push.
 - Every pull request gets a Vercel preview link. Merging to `main` publishes
   to the live site in ~1–2 minutes.
+- Margaret can also change the gallery herself at `/admin` (the gallery
+  editor): add, describe, reorder and remove photos. It publishes straight to
+  `main`, and can change `content/gallery.json` and `photos/gallery/` only.
+  Its page is `src/admin/`; its server functions are `api/`. So `main` can move
+  without a pull request: always start from the latest `main`.
 
 ## Common requests and where to make them
 
@@ -34,7 +39,7 @@ Use plain file names without spaces if you rename, e.g. `wedding-june-1.jpg`.
 1. Always work on a new branch and open a pull request. Never push to `main`.
    Tell Margaret the preview link so she can check it on her phone.
 2. Change only what was asked. Do not touch `src/css/`, `src/js/`,
-   `scripts/`, `vercel.json` or `package.json` unless she explicitly asks
+   `src/admin/`, `api/`, `scripts/`, `vercel.json` or `package.json` unless she explicitly asks
    for a design or technical change, and say so in the PR if you do.
 3. Before opening the PR, run `npm install && npm run build` if you can, and
    confirm it prints `Built N gallery photos`.
