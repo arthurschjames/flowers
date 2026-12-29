@@ -10,6 +10,9 @@
 
 ## Next up
 
+- If form spam continues: switch on hCaptcha for the form in the Web3Forms
+  dashboard and add its widget to the three forms (the only fix for bots that
+  post straight to Web3Forms with the public key).
 - Text in the editor: move the editable wording (About, delivery note,
   subscription blurb, prices) into `content/`, and show it as plain fields on
   `/admin`.
@@ -26,6 +29,8 @@
 
 ## Shipped
 
+- 2026-12-29: Spam checks on the inquiry forms (`src/js/forms.js`): hidden trap
+  checkbox, 4-second minimum, no links in name or phone fields.
 - 2026-12-27: Gallery editor at `/admin`: add, describe, reorder and remove
   photos from a phone, publishing straight to the live site.
 - 2026-12-27: Live on `www.twolipsfloral.com`. `twolipsfloral.com`,
