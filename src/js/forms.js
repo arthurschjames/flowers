@@ -12,6 +12,10 @@
   var LINK = /https?:|www\.|\[url|<a\s/i;
   var NO_LINKS = ['Sender-full-name', 'Recipient-s-full-name', 'Couple-s-names', 'Sender-phone-number'];
 
+  // Names used by known spammers (lower case). Matches anywhere in a name field.
+  var BLOCKED_NAMES = ['doonajep'];
+  var NAME_FIELDS = ['Sender-full-name', 'Recipient-s-full-name', 'Couple-s-names'];
+
   // A checkbox people never see; bots that tick everything tick it too.
   Array.prototype.forEach.call(document.querySelectorAll('.w-form form'), function (form) {
     var trap = document.createElement('input');
@@ -27,6 +31,10 @@
   function looksLikeSpam(form) {
     if (form.elements.botcheck && form.elements.botcheck.checked) return true;
     if (Date.now() - loadedAt < MIN_SECONDS * 1000) return true;
+    if (NAME_FIELDS.some(function (name) {
+      var el = form.elements[name];
+      return el && BLOCKED_NAMES.some(function (bad) { return el.value.toLowerCase().indexOf(bad) !== -1; });
+    })) return true;
     return NO_LINKS.some(function (name) {
       var el = form.elements[name];
       return el && LINK.test(el.value);

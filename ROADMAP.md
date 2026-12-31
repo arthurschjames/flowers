@@ -17,7 +17,8 @@
   subscription blurb, prices) into `content/`, and show it as plain fields on
   `/admin`.
 - Absolute `og:image` URL now that the domain is live (link previews).
-- Cancel the Webflow plan once nothing depends on it.
+- Turn off the old Webflow forms: they still accept and email spam (seen
+  2026-12-30). Then cancel the Webflow plan once nothing depends on it.
 - Optional: connect Margaret's AI (Meta Muse) for natural-language edits. The
   editor's server functions are the natural base for a small connector.
 
@@ -30,7 +31,7 @@
 ## Shipped
 
 - 2026-12-29: Spam checks on the inquiry forms (`src/js/forms.js`): hidden trap
-  checkbox, 4-second minimum, no links in name or phone fields.
+  checkbox, 4-second minimum, no links in name or phone fields, blocked names.
 - 2026-12-27: Gallery editor at `/admin`: add, describe, reorder and remove
   photos from a phone, publishing straight to the live site.
 - 2026-12-27: Live on `www.twolipsfloral.com`. `twolipsfloral.com`,
