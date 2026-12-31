@@ -2,6 +2,45 @@
 // Webflow's servers. Runs before Webflow's own form handler and stops it.
 (function () {
   var cfg = window.TWOLIPS_FORMS || {};
+
+  // ---------- spam checks ----------
+  // These stop bots that fill in the page. They cannot stop a bot that posts
+  // straight to Web3Forms with our (public) key: only a captcha switched on in
+  // the Web3Forms dashboard can do that.
+  var loadedAt = Date.now();
+  var MIN_SECONDS = 4; // nobody fills in five or more required fields faster
+  var LINK = /https?:|www\.|\[url|<a\s/i;
+  var NO_LINKS = ['Sender-full-name', 'Recipient-s-full-name', 'Couple-s-names', 'Sender-phone-number'];
+
+  // Names used by known spammers (lower case). Matches anywhere in a name field.
+  var BLOCKED_NAMES = ['doonajep'];
+  var NAME_FIELDS = ['Sender-full-name', 'Recipient-s-full-name', 'Couple-s-names'];
+
+  // A checkbox people never see; bots that tick everything tick it too.
+  Array.prototype.forEach.call(document.querySelectorAll('.w-form form'), function (form) {
+    var trap = document.createElement('input');
+    trap.type = 'checkbox';
+    trap.name = 'botcheck';
+    trap.tabIndex = -1;
+    trap.autocomplete = 'off';
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.display = 'none';
+    form.appendChild(trap);
+  });
+
+  function looksLikeSpam(form) {
+    if (form.elements.botcheck && form.elements.botcheck.checked) return true;
+    if (Date.now() - loadedAt < MIN_SECONDS * 1000) return true;
+    if (NAME_FIELDS.some(function (name) {
+      var el = form.elements[name];
+      return el && BLOCKED_NAMES.some(function (bad) { return el.value.toLowerCase().indexOf(bad) !== -1; });
+    })) return true;
+    return NO_LINKS.some(function (name) {
+      var el = form.elements[name];
+      return el && LINK.test(el.value);
+    });
+  }
+
   window.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form || !form.closest || !form.closest('.w-form')) return;
@@ -28,6 +67,12 @@
       return;
     }
 
+    // Say so rather than pretend it was sent, so a real customer is never lost.
+    if (looksLikeSpam(form)) {
+      showFail('Sorry, that did not go through. Please wait a few seconds and try again, or email <a href="mailto:' + cfg.email + '">' + cfg.email + '</a>.');
+      return;
+    }
+
     var payload = {
       access_key: cfg.accessKey,
       subject: 'New ' + formName + ' inquiry',
@@ -35,7 +80,7 @@
       'Form': formName
     };
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.type === 'submit') return;
+      if (!el.name || el.type === 'submit' || el.name === 'botcheck') return;
       var label = el.getAttribute('data-name') || el.name;
       if (el.type === 'checkbox') { if (el.checked) payload[label] = 'Yes'; return; }
       if (el.value) payload[label] = el.value;
