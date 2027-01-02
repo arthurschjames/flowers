@@ -1,11 +1,11 @@
-// Gallery editor (/admin). Plain JavaScript, no build step.
+// Site editor (/admin). Plain JavaScript, no build step.
 //
 // What it does:
 //   1. signs in with the editor password (/api/login)
-//   2. shows the gallery list from the repo (/api/gallery)
-//   3. lets you add, describe, reorder and remove photos, all in the browser
+//   2. shows the photos, words and away notice from the repo (/api/gallery)
+//   3. lets you change them, all in the browser
 //   4. on Publish, uploads new photos one by one (/api/upload) and then saves
-//      the whole list in one step (/api/publish). The site rebuilds itself.
+//      what changed in one step (/api/publish). The site rebuilds itself.
 (function () {
   'use strict';
 
@@ -20,6 +20,10 @@
   var thumbs = {};     // file -> small preview made by the site build
   var rawBase = '';    // where to load a photo the build has not made a preview for yet
   var nextId = 1;
+  var fields = [];     // the words: [{ id, before, input }]
+  var main = {};       // the main photo: { url, next: { jpeg, name, thumb, uploaded } }
+  var away = {};       // the away notice as last published
+  var AWAY_INPUTS = { text: 'away-text', from: 'away-from', until: 'away-until' };
   var busy = false;
 
   function show(view) {
@@ -109,6 +113,10 @@
       });
       grid.innerHTML = '';
       items.forEach(function (item) { grid.appendChild(card(item)); });
+      main = { url: gallery.mainPhoto.url, next: null };
+      showMain();
+      buildWords(gallery.sections);
+      setAway(gallery.notice);
       notice('');
       refresh();
       show('view-editor');
@@ -118,6 +126,117 @@
   function previewFor(file) {
     return thumbs[file] || (rawBase + encodeURIComponent(file));
   }
+
+  // ---------- tabs ----------
+
+  var tabs = document.querySelectorAll('.tabs button');
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (other) {
+        other.setAttribute('aria-pressed', String(other === tab));
+        $('tab-' + other.dataset.tab).hidden = other !== tab;
+      });
+      fields.forEach(function (field) { fit(field.input); }); // heights are only known once visible
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // ---------- the words ----------
+
+  function buildWords(sections) {
+    var box = $('tab-words');
+    box.innerHTML = '';
+    fields = [];
+    sections.forEach(function (section) {
+      var title = document.createElement('h1');
+      title.textContent = section.title;
+      box.appendChild(title);
+      if (section.note) {
+        var note = document.createElement('p');
+        note.className = 'muted';
+        note.textContent = section.note;
+        box.appendChild(note);
+      }
+      section.fields.forEach(function (field) {
+        var label = document.createElement('label');
+        label.textContent = field.label;
+        label.htmlFor = 'field-' + field.id;
+        var input = document.createElement(field.long ? 'textarea' : 'input');
+        if (!field.long) input.type = 'text';
+        input.id = label.htmlFor;
+        input.maxLength = field.long ? 3000 : 200;
+        input.value = field.text;
+        var entry = { id: field.id, before: field.text, input: input };
+        input.addEventListener('input', function () { fit(input); refresh(); });
+        fields.push(entry);
+        box.appendChild(label);
+        box.appendChild(input);
+      });
+    });
+  }
+
+  function fit(input) { // makes a text box as tall as its words
+    if (input.tagName !== 'TEXTAREA' || !input.offsetParent) return;
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 2 + 'px';
+  }
+
+  function changedWords() {
+    return fields.filter(function (field) { return field.input.value.trim() !== field.before; });
+  }
+
+  // ---------- the away notice ----------
+
+  function setAway(published) {
+    away = {};
+    Object.keys(AWAY_INPUTS).forEach(function (key) {
+      away[key] = (published && published[key]) || '';
+      $(AWAY_INPUTS[key]).value = away[key];
+    });
+  }
+
+  function readAway() {
+    var now = {};
+    Object.keys(AWAY_INPUTS).forEach(function (key) { now[key] = $(AWAY_INPUTS[key]).value.trim(); });
+    if (!now.text) now.from = now.until = ''; // dates mean nothing without a message
+    return now;
+  }
+
+  function awayChanged() {
+    var now = readAway();
+    return Object.keys(now).some(function (key) { return now[key] !== away[key]; });
+  }
+
+  Object.keys(AWAY_INPUTS).forEach(function (key) { $(AWAY_INPUTS[key]).addEventListener('input', refresh); });
+
+  // ---------- the main photo ----------
+
+  function showMain() {
+    $('main-image').src = main.next ? main.next.thumb : main.url;
+    $('main-undo').hidden = !main.next;
+  }
+
+  $('main-file').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    this.value = '';
+    if (!file || busy) return;
+    busy = true; refresh();
+    notice('Preparing the photo…');
+    shrink(file).then(function (jpeg) {
+      main.next = { jpeg: jpeg, name: file.name, thumb: URL.createObjectURL(jpeg) };
+      showMain();
+      notice('');
+    }).catch(function () {
+      notice('Could not read ' + escapeHtml(file.name) + '. Try a JPG or PNG photo.');
+    }).then(function () { busy = false; refresh(); });
+  });
+
+  $('main-undo').addEventListener('click', function () {
+    if (busy) return;
+    main.next = null;
+    showMain();
+    refresh();
+  });
 
   // ---------- one photo card ----------
 
@@ -172,18 +291,28 @@
     var altBefore = {};
     original.forEach(function (photo) { altBefore[photo.file] = photo.alt; });
     var described = keptOld.filter(function (item) { return (item.alt || '').trim() !== (altBefore[item.file] || '').trim(); }).length;
-    return { added: added, removed: removed, moved: moved, described: described, any: Boolean(added || removed || moved || described) };
+    var gallery = Boolean(added || removed || moved || described);
+    var words = changedWords().length;
+    var mainPhoto = Boolean(main.next);
+    var notice = awayChanged();
+    return { added: added, removed: removed, moved: moved, described: described, gallery: gallery, words: words, mainPhoto: mainPhoto, notice: notice, any: gallery || words > 0 || mainPhoto || notice };
   }
 
   function refresh() {
     var c = changes();
     var parts = [];
+    if (c.mainPhoto) parts.push('main photo');
+    if (c.words) parts.push(c.words + (c.words === 1 ? ' text' : ' texts') + ' changed');
+    if (c.notice) parts.push('away notice');
     if (c.added) parts.push(c.added + ' new');
     if (c.removed) parts.push(c.removed + ' removed');
     if (c.moved) parts.push('order changed');
     if (c.described) parts.push(c.described + (c.described === 1 ? ' description' : ' descriptions') + ' changed');
     $('summary').textContent = parts.length ? parts.join(', ') : 'No changes';
     $('publish').disabled = busy || !c.any;
+    var count = items.filter(function (item) { return !item.removed; }).length;
+    $('photo-count').textContent = count + (count === 1 ? ' photo.' : ' photos.');
+    fields.forEach(function (field) { field.input.classList.toggle('changed', field.input.value.trim() !== field.before); });
   }
 
   window.addEventListener('beforeunload', function (event) {
@@ -289,10 +418,13 @@
   // ---------- publish ----------
 
   $('publish').addEventListener('click', function () {
-    if (busy || !changes().any) return;
+    var c = changes();
+    if (busy || !c.any) return;
     busy = true; refresh();
+    lock(true);
     var kept = items.filter(function (item) { return !item.removed; });
     var toUpload = kept.filter(function (item) { return item.isNew && !item.uploaded; });
+    if (main.next && !main.next.uploaded) toUpload.unshift(main.next);
     var chain = Promise.resolve();
     toUpload.forEach(function (item, index) {
       chain = chain.then(function () {
@@ -306,16 +438,21 @@
     });
     chain.then(function () {
       notice('Publishing…');
-      return api('/api/publish', {
-        method: 'POST',
-        body: {
-          photos: kept.map(function (item) {
-            return item.isNew
-              ? { file: item.uploaded.file, alt: item.alt, blob: item.uploaded.blob }
-              : { file: item.file, alt: item.alt };
-          })
-        }
-      });
+      var body = {}; // only what changed, so nobody else's edits are overwritten
+      if (c.gallery) {
+        body.photos = kept.map(function (item) {
+          return item.isNew
+            ? { file: item.uploaded.file, alt: item.alt, blob: item.uploaded.blob }
+            : { file: item.file, alt: item.alt };
+        });
+      }
+      if (c.words) {
+        body.text = {};
+        changedWords().forEach(function (field) { body.text[field.id] = field.input.value; });
+      }
+      if (c.mainPhoto) body.mainPhoto = { file: main.next.uploaded.file, blob: main.next.uploaded.blob, alt: '' };
+      if (c.notice) body.notice = readAway();
+      return api('/api/publish', { method: 'POST', body: body });
     }).then(function (result) {
       // What is on screen is now what is published.
       items.filter(function (item) { return item.removed; }).forEach(function (item) {
@@ -333,18 +470,35 @@
         }
         item.alt = (item.alt || '').replace(/\s+/g, ' ').trim();
       });
-      original = result.photos.map(function (photo) { return { file: photo.file, alt: photo.alt || '' }; });
+      if (c.gallery) original = result.photos.map(function (photo) { return { file: photo.file, alt: photo.alt || '' }; });
+      if (main.next) main = { url: main.next.thumb, next: null };
+      showMain();
+      var saved = {};
+      result.sections.forEach(function (section) { section.fields.forEach(function (field) { saved[field.id] = field.text; }); });
+      fields.forEach(function (field) { field.before = field.input.value = saved[field.id]; fit(field.input); });
+      setAway(result.notice);
+      lock(false);
       busy = false;
       notice(result.changed
         ? 'Published. The site shows the change in about two minutes. <a href="/" target="_blank" rel="noopener">Open the site</a>'
         : 'Nothing needed saving.');
       refresh();
     }).catch(function (problem) {
+      lock(false);
       busy = false;
       notice(escapeHtml(problem.message) + ' Your changes are still here.');
       refresh();
     });
   });
+
+  // No typing while a publish is being saved, so nothing typed then is lost.
+  function lock(on) {
+    Array.prototype.forEach.call(document.querySelectorAll('#view-editor input, #view-editor textarea'), function (input) { input.disabled = on; });
+    if (!on) items.forEach(function (item) { // removed photos stay greyed out
+      var node = item.removed && grid.querySelector('[data-id="' + item.id + '"] .alt');
+      if (node) node.disabled = true;
+    });
+  }
 
   start();
 })();

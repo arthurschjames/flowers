@@ -8,16 +8,17 @@ npm run build   # writes dist/
 npm run dev     # build + local preview
 ```
 
-## Gallery editor
+## Site editor
 
-`/admin` is a private page for changing the gallery from a phone or computer:
-add photos, describe them, drag them into order, remove them, then Publish.
-Publish makes one commit on `main`; Vercel rebuilds and the site shows the
-change in about two minutes.
+`/admin` is a private page for changing the site from a phone or computer:
+gallery photos, the main photo, the words and prices, and an away notice with
+optional dates. Publish makes one commit on `main`; Vercel rebuilds and the
+site shows the change in about two minutes.
 
 - Page: `src/admin/` (plain HTML, CSS and JavaScript).
-- Server functions: `api/` (sign-in, read the list, upload a photo, publish).
-  They can change `content/gallery.json` and `photos/gallery/` only.
+- Server functions: `api/` (sign-in, read the content, upload a photo,
+  publish). They can change `content/gallery.json`, `content/text.json`,
+  `content/home.json`, `photos/gallery/` and `photos/main/` only.
 - Photos are shrunk in the browser to 2400 px on the longest side before
   upload; the build makes the web sizes.
 

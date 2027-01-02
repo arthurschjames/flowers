@@ -1,7 +1,7 @@
 // POST /api/upload { name, data } -> stores one photo's bytes in GitHub.
 // `data` is the JPEG as base64; the /admin page shrinks each photo first so it
-// fits under Vercel's 4.5 MB request limit. The photo is not on the site until
-// /api/publish lists it.
+// fits under Vercel's 4.5 MB request limit. Used for gallery photos and the
+// main photo. It is not on the site until /api/publish lists it.
 import { fail, github, guard, safePhotoName } from './_lib.js';
 
 const MAX_BASE64 = 4_200_000; // about 3.1 MB of image

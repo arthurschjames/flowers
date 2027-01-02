@@ -1,4 +1,4 @@
-/* Gallery editor (/admin). Uses the site's own colours and fonts. */
+/* Site editor (/admin). Uses the site's own colours and fonts. */
 @font-face { font-family: 'Gilda Display'; src: url('/fonts/GildaDisplay-Regular.ttf') format('truetype'); font-display: swap; }
 @font-face { font-family: 'Viaoda Libre'; src: url('/fonts/ViaodaLibre-Regular.ttf') format('truetype'); font-display: swap; }
 
@@ -41,7 +41,7 @@ p { margin: 0 0 12px; }
 code { font: 14px ui-monospace, Menlo, monospace; background: var(--paper); padding: 1px 5px; border-radius: 3px; }
 
 label { display: block; margin: 14px 0 6px; }
-input[type='password'], input[type='text'] {
+input[type='password'], input[type='text'], input[type='date'], textarea {
   width: 100%;
   font: inherit;
   color: var(--ink);
@@ -50,7 +50,7 @@ input[type='password'], input[type='text'] {
   border-radius: 0;
   padding: 11px 12px;
 }
-input:focus-visible, button:focus-visible, .add:focus-within { outline: 2px solid var(--berry-dark); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, .add:focus-within { outline: 2px solid var(--berry-dark); outline-offset: 2px; }
 
 button { font: inherit; cursor: pointer; }
 .primary {
@@ -68,7 +68,21 @@ form .primary { width: 100%; margin-top: 16px; }
 .link { background: none; border: 0; padding: 6px 0; color: var(--berry); text-decoration: underline; }
 .error { color: var(--berry-dark); margin-top: 12px; }
 
-.intro .add { margin: 6px 0 4px; cursor: pointer; }
+.add { margin: 6px 0 4px; cursor: pointer; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs button { flex: 1; max-width: 200px; min-height: 46px; padding: 8px; background: none; border: 1px solid var(--berry); color: var(--berry-dark); }
+.tabs button[aria-pressed='true'] { background: var(--berry); color: var(--peach); }
+h1.later { margin-top: 36px; }
+.main-photo { max-width: 520px; aspect-ratio: 1536 / 1100; background: var(--peach-deep); border: 1px solid var(--berry); margin-bottom: 8px; }
+.main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.words { max-width: 680px; }
+.words h1:not(:first-child) { margin-top: 40px; }
+.words textarea { display: block; resize: vertical; }
+.words .changed { border-width: 2px; padding: 10px 11px; }
+.dates { display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 14px; }
+.dates > div { flex: 1 1 200px; }
+.dates input { min-height: 48px; -webkit-appearance: none; appearance: none; }
 
 .notice { border: 1px solid var(--berry); background: var(--paper); padding: 12px 14px; margin: 14px 0 0; }
 .notice a { color: var(--berry); }
