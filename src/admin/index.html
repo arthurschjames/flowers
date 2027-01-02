@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Gallery editor · Two Lips Floral</title>
+  <title>Site editor · Two Lips Floral</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
@@ -20,12 +20,12 @@
   </main>
 
   <main id="view-setup" class="narrow" hidden>
-    <h1>Gallery editor</h1>
+    <h1>Site editor</h1>
     <p>The editor is not set up yet. Arthur needs to add two settings in Vercel: <code>ADMIN_PASSWORD</code> and <code>GITHUB_TOKEN</code>.</p>
   </main>
 
   <main id="view-sign-in" class="narrow" hidden>
-    <h1>Gallery editor</h1>
+    <h1>Site editor</h1>
     <form id="sign-in-form">
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -35,15 +35,41 @@
   </main>
 
   <main id="view-editor" hidden>
-    <div class="intro">
-      <h1>Gallery</h1>
-      <p class="muted">The site shows these photos in this order. Hold a photo and drag it to move it.</p>
+    <nav class="tabs" aria-label="What to edit">
+      <button type="button" data-tab="photos" aria-pressed="true">Photos</button>
+      <button type="button" data-tab="words" aria-pressed="false">Words</button>
+      <button type="button" data-tab="away" aria-pressed="false">Away notice</button>
+    </nav>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="tab-photos">
+      <h1>Main photo</h1>
+      <p class="muted">The large photo at the top of the site. Wide photos work best: the site trims others to fit.</p>
+      <div class="main-photo"><img id="main-image" alt="Current main photo"></div>
+      <label class="primary add" for="main-file">Change main photo</label>
+      <input id="main-file" type="file" accept="image/*" hidden>
+      <button id="main-undo" class="link" type="button" hidden>Undo</button>
+
+      <h1 class="later">Gallery</h1>
+      <p class="muted"><span id="photo-count"></span> The site shows them in this order. Hold a photo and drag it to move it.</p>
       <label class="primary add" for="add-photos">Add photos</label>
       <input id="add-photos" type="file" accept="image/*" multiple hidden>
-    </div>
+      <ul id="grid" class="grid"></ul>
+    </section>
 
-    <p id="notice" class="notice" role="status" hidden></p>
-    <ul id="grid" class="grid"></ul>
+    <section id="tab-words" class="words" hidden></section>
+
+    <section id="tab-away" class="words" hidden>
+      <h1>Away notice</h1>
+      <p class="muted">A message at the top of the site and above the order forms, for when you are closed or travelling. Clear the message to take it down. People can still send the forms.</p>
+      <label for="away-text">Message</label>
+      <textarea id="away-text" maxlength="500" rows="3" placeholder="We are away until March 10. Orders sent now will get a reply when we are back."></textarea>
+      <div class="dates">
+        <div><label for="away-from">First day (optional)</label><input id="away-from" type="date"></div>
+        <div><label for="away-until">Last day (optional)</label><input id="away-until" type="date"></div>
+      </div>
+      <p class="muted">With dates, it appears and disappears by itself. Without them, it shows until you clear it.</p>
+    </section>
 
     <div class="bar">
       <p id="summary" class="summary">No changes</p>

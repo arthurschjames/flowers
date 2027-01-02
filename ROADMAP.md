@@ -2,20 +2,16 @@
 
 ## Now
 
-**Turn on the gallery editor (`/admin`).**
-1. Add `ADMIN_PASSWORD` and `GITHUB_TOKEN` in Vercel (see README, "Gallery
-   editor") and redeploy.
-2. Margaret signs in on her phone, adds one photo, and publishes. Check the
-   photo shows on the site about two minutes later.
+**First real use of the site editor (`/admin`).** It is switched on (2027-01-02).
+Sign in, make one small change, publish, and check the site about two minutes
+later. The GitHub token expires: note the date and renew it before then.
 
 ## Next up
 
 - If form spam continues: switch on hCaptcha for the form in the Web3Forms
   dashboard and add its widget to the three forms (the only fix for bots that
   post straight to Web3Forms with the public key).
-- Text in the editor: move the editable wording (About, delivery note,
-  subscription blurb, prices) into `content/`, and show it as plain fields on
-  `/admin`.
+- Editor: add new size or price options (today they can be reworded or removed).
 - Absolute `og:image` URL now that the domain is live (link previews).
 - Turn off the old Webflow forms: they still accept and email spam (seen
   2026-12-30). Then cancel the Webflow plan once nothing depends on it.
@@ -30,6 +26,9 @@
 
 ## Shipped
 
+- 2027-01-02: Site editor also changes the words and prices, the main photo and
+  an away notice. Fixed the logo and main photo not loading on phones, and form
+  emails naming old prices (Classic was $250 in emails, $215 on the site).
 - 2026-12-29: Spam checks on the inquiry forms (`src/js/forms.js`): hidden trap
   checkbox, 4-second minimum, no links in name or phone fields, blocked names.
 - 2026-12-27: Gallery editor at `/admin`: add, describe, reorder and remove

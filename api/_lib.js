@@ -10,6 +10,9 @@ export const REPO = process.env.EDITOR_REPO || 'arthurschjames/flowers';
 export const BRANCH = process.env.EDITOR_BRANCH || 'main';
 export const GALLERY_JSON = 'content/gallery.json';
 export const PHOTO_DIR = 'photos/gallery';
+export const TEXT_JSON = 'content/text.json';
+export const HOME_JSON = 'content/home.json';
+export const MAIN_DIR = 'photos/main';
 
 const COOKIE = 'tlf_editor';
 const SESSION_DAYS = 30;
@@ -118,13 +121,15 @@ export async function github(path, { method = 'GET', body } = {}) {
   return data;
 }
 
-// The newest commit on the live branch, and the gallery list stored in it.
-export async function readGallery() {
+// The newest commit on the live branch, and everything the editor can change in it.
+export async function readContent() {
   const ref = await github(`/git/ref/heads/${BRANCH}`);
   const head = ref.object.sha;
-  const file = await github(`/contents/${GALLERY_JSON}?ref=${head}`);
-  const gallery = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-  return { head, gallery };
+  const [gallery, text, home] = await Promise.all([GALLERY_JSON, TEXT_JSON, HOME_JSON].map(async (path) => {
+    const file = await github(`/contents/${path}?ref=${head}`);
+    return JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+  }));
+  return { head, gallery, text, home };
 }
 
 // A photo file name the site can use: plain letters, digits and dashes, always .jpg.

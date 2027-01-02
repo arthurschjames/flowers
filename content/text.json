@@ -1,0 +1,255 @@
+{
+  "sections": [
+    {
+      "title": "Top of the page",
+      "fields": [
+        {
+          "id": "top.headline",
+          "label": "Headline",
+          "long": true,
+          "text": "Floral design, delivery, & events in New York City"
+        }
+      ]
+    },
+    {
+      "title": "Flower delivery",
+      "note": "Clear a size or price to take it off the form.",
+      "fields": [
+        {
+          "id": "delivery.tab",
+          "label": "Tab name",
+          "text": "Flower Delivery"
+        },
+        {
+          "id": "delivery.sizes",
+          "label": "Size menu",
+          "text": "Arrangement size (can choose multiple!)"
+        },
+        {
+          "id": "delivery.option1",
+          "label": "Size and price 1",
+          "optional": true,
+          "text": "Classic (medium/large) ($215)"
+        },
+        {
+          "id": "delivery.option2",
+          "label": "Size and price 2",
+          "optional": true,
+          "text": "Grand (large/XL) ($300)"
+        },
+        {
+          "id": "delivery.option3",
+          "label": "Size and price 3",
+          "optional": true,
+          "text": "XXL Urn Arrangement ($375+)"
+        },
+        {
+          "id": "delivery.requests",
+          "label": "Delivery requests question",
+          "text": "Any special delivery requests?"
+        },
+        {
+          "id": "delivery.note",
+          "label": "Card note question",
+          "text": "Any special note? We'll include a card with the delivery!"
+        },
+        {
+          "id": "delivery.info1",
+          "label": "Delivery note, first paragraph",
+          "long": true,
+          "optional": true,
+          "text": "All deliveries are in-vase and are subject to a $20 delivery fee."
+        },
+        {
+          "id": "delivery.info2",
+          "label": "Delivery note, second paragraph",
+          "long": true,
+          "optional": true,
+          "text": "It is generally difficult for me to accept orders within a 24 hour window, but always worth submitting a request in case we can make it work!"
+        },
+        {
+          "id": "delivery.thanks",
+          "label": "Message after sending",
+          "long": true,
+          "text": "Thank you! We will send confirmation and receipt via email."
+        }
+      ]
+    },
+    {
+      "title": "Events",
+      "note": "Clear a size or price to take it off the form.",
+      "fields": [
+        {
+          "id": "events.tab",
+          "label": "Tab name",
+          "text": "Events"
+        },
+        {
+          "id": "events.budget",
+          "label": "Budget menu",
+          "text": "Budget range*"
+        },
+        {
+          "id": "events.option1",
+          "label": "Budget option 1",
+          "optional": true,
+          "text": "Salon ($500 - $2500)"
+        },
+        {
+          "id": "events.option2",
+          "label": "Budget option 2",
+          "optional": true,
+          "text": "Soirée ($2500 - $5000)"
+        },
+        {
+          "id": "events.option3",
+          "label": "Budget option 3",
+          "optional": true,
+          "text": "Fête ($5000 - $10,000)"
+        },
+        {
+          "id": "events.option4",
+          "label": "Budget option 4",
+          "optional": true,
+          "text": "Bash ($10,000 - $25,000)"
+        },
+        {
+          "id": "events.option5",
+          "label": "Budget option 5",
+          "optional": true,
+          "text": "Bacchanal ($25,000+)"
+        },
+        {
+          "id": "events.celebrating",
+          "label": "Celebration question",
+          "text": "What are we celebrating?"
+        },
+        {
+          "id": "events.vibe",
+          "label": "Description question",
+          "long": true,
+          "text": "Please describe the setup, vibe, rough number and type of arrangements you imagine!"
+        },
+        {
+          "id": "events.links",
+          "label": "Inspiration links question",
+          "long": true,
+          "text": "Drop any links to floral inspiration below! (pinterest, instagram folder, google folder, etc.)"
+        },
+        {
+          "id": "events.thanks",
+          "label": "Message after sending",
+          "long": true,
+          "text": "Thank you! We will be in touch soon and are looking forward to chatting more."
+        }
+      ]
+    },
+    {
+      "title": "Weddings",
+      "note": "Clear a size or price to take it off the form.",
+      "fields": [
+        {
+          "id": "weddings.tab",
+          "label": "Tab name",
+          "text": "Weddings"
+        },
+        {
+          "id": "weddings.budget",
+          "label": "Budget menu",
+          "text": "Budget range*"
+        },
+        {
+          "id": "weddings.option1",
+          "label": "Budget option 1",
+          "optional": true,
+          "text": "The City Hall Supreme (1 bouquet & 1 boutonnière for $300)"
+        },
+        {
+          "id": "weddings.option2",
+          "label": "Budget option 2",
+          "optional": true,
+          "text": "À la Carte (florals for day-before pickup, starting at $500)"
+        },
+        {
+          "id": "weddings.option3",
+          "label": "Budget option 3",
+          "optional": true,
+          "text": "Petite wedding ($5000 - $10,000)"
+        },
+        {
+          "id": "weddings.option4",
+          "label": "Budget option 4",
+          "optional": true,
+          "text": "Nuptuals ($10,000 - $25,000)"
+        },
+        {
+          "id": "weddings.option5",
+          "label": "Budget option 5",
+          "optional": true,
+          "text": "Grand wedding ($25,000 - $35,000)"
+        },
+        {
+          "id": "weddings.option6",
+          "label": "Budget option 6",
+          "optional": true,
+          "text": "Party of the century ($35,000+)"
+        },
+        {
+          "id": "weddings.vibe",
+          "label": "Description question",
+          "long": true,
+          "text": "Please describe the setup, vibe, rough number and type of arrangements you imagine!"
+        },
+        {
+          "id": "weddings.links",
+          "label": "Inspiration links question",
+          "long": true,
+          "text": "Drop any links to floral inspiration below! (pinterest, instagram folder, google folder, etc.)"
+        },
+        {
+          "id": "weddings.thanks",
+          "label": "Message after sending",
+          "long": true,
+          "text": "Thank you! We will be in touch soon. Look forward to chatting more!"
+        }
+      ]
+    },
+    {
+      "title": "Weekly flowers and subscriptions",
+      "fields": [
+        {
+          "id": "weekly.heading",
+          "label": "Heading",
+          "text": "Weekly flower deliveries & subscriptions"
+        },
+        {
+          "id": "weekly.text",
+          "label": "Text",
+          "long": true,
+          "text": "We offer custom weekly flower deliveries to suit your tastes, spaces, and vases! Email margaret@twolipsfloral.com to discuss further."
+        }
+      ]
+    },
+    {
+      "title": "About",
+      "fields": [
+        {
+          "id": "about.text",
+          "label": "About text",
+          "long": true,
+          "text": "Two Lips Floral is a design studio rooted in the West Village and inspired by the wild. We create arrangements that feel organic, playful, and alive — shaped by the seasons, sourced locally, and guided by the idea that what grows together, goes together."
+        }
+      ]
+    },
+    {
+      "title": "Bottom of the page",
+      "fields": [
+        {
+          "id": "footer.copyright",
+          "label": "Copyright line",
+          "text": "©Two Lips Floral. 2026."
+        }
+      ]
+    }
+  ]
+}
