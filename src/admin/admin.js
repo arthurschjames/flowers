@@ -25,6 +25,7 @@
   var away = {};       // the away notice as last published
   var AWAY_INPUTS = { text: 'away-text', from: 'away-from', until: 'away-until' };
   var busy = false;
+  var justPublished = false; // the "Published" message is showing
 
   function show(view) {
     views.forEach(function (id) { $(id).hidden = id !== view; });
@@ -35,6 +36,12 @@
     var box = $('notice');
     box.hidden = !html;
     box.innerHTML = html || '';
+  }
+
+  // The bar at the bottom grows with its message; keep the end of the page clear of it.
+  if (window.ResizeObserver) {
+    var bar = document.querySelector('.bar');
+    new ResizeObserver(function () { document.body.style.paddingBottom = bar.offsetHeight + 24 + 'px'; }).observe(bar);
   }
 
   function escapeHtml(text) {
@@ -93,6 +100,7 @@
 
   $('sign-out').addEventListener('click', function () {
     if (changes().any && !window.confirm('You have changes that are not published. Sign out and lose them?')) return;
+    try { localStorage.removeItem(DRAFT); } catch (e) { /* none */ }
     api('/api/login', { method: 'DELETE' }).then(function () {
       items = []; original = [];
       grid.innerHTML = '';
@@ -118,6 +126,7 @@
       buildWords(gallery.sections);
       setAway(gallery.notice);
       notice('');
+      restoreDraft();
       refresh();
       show('view-editor');
     });
@@ -145,17 +154,20 @@
 
   function buildWords(sections) {
     var box = $('tab-words');
-    box.innerHTML = '';
+    box.innerHTML = '<p class="muted">Tap a section to open it.</p>';
     fields = [];
     sections.forEach(function (section) {
-      var title = document.createElement('h1');
+      var group = document.createElement('details'); // closed, so the list fits on a phone
+      var title = document.createElement('summary');
       title.textContent = section.title;
-      box.appendChild(title);
+      group.appendChild(title);
+      group.addEventListener('toggle', function () { fields.forEach(function (field) { fit(field.input); }); });
+      box.appendChild(group);
       if (section.note) {
         var note = document.createElement('p');
         note.className = 'muted';
         note.textContent = section.note;
-        box.appendChild(note);
+        group.appendChild(note);
       }
       section.fields.forEach(function (field) {
         var label = document.createElement('label');
@@ -167,10 +179,10 @@
         input.maxLength = field.long ? 3000 : 200;
         input.value = field.text;
         var entry = { id: field.id, before: field.text, input: input };
-        input.addEventListener('input', function () { fit(input); refresh(); });
+        input.addEventListener('input', function () { fit(input); refresh(); saveDraft(); });
         fields.push(entry);
-        box.appendChild(label);
-        box.appendChild(input);
+        group.appendChild(label);
+        group.appendChild(input);
       });
     });
   }
@@ -207,7 +219,48 @@
     return Object.keys(now).some(function (key) { return now[key] !== away[key]; });
   }
 
-  Object.keys(AWAY_INPUTS).forEach(function (key) { $(AWAY_INPUTS[key]).addEventListener('input', refresh); });
+  Object.keys(AWAY_INPUTS).forEach(function (key) {
+    $(AWAY_INPUTS[key]).addEventListener('input', function () { refresh(); saveDraft(); });
+  });
+
+  // ---------- drafts ----------
+  // Phones close background tabs without warning, so words and the away notice
+  // are kept on this device until they are published. Photos are not.
+
+  var DRAFT = 'two-lips-editor-draft';
+
+  function saveDraft() {
+    var draft = { text: {}, away: awayChanged() ? { before: away, now: readAway() } : null };
+    changedWords().forEach(function (field) { draft.text[field.id] = { before: field.before, now: field.input.value }; });
+    try {
+      if (draft.away || Object.keys(draft.text).length) localStorage.setItem(DRAFT, JSON.stringify(draft));
+      else localStorage.removeItem(DRAFT);
+    } catch (e) { /* private browsing: no drafts */ }
+  }
+
+  function restoreDraft() {
+    var draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) { /* none */ }
+    if (!draft) return;
+    // Skip anything that was published from somewhere else in the meantime.
+    fields.forEach(function (field) {
+      var kept = draft.text && draft.text[field.id];
+      if (kept && kept.before === field.before) field.input.value = kept.now;
+    });
+    if (draft.away && JSON.stringify(draft.away.before) === JSON.stringify(away)) {
+      Object.keys(AWAY_INPUTS).forEach(function (key) { $(AWAY_INPUTS[key]).value = draft.away.now[key]; });
+    }
+    saveDraft();
+    if (!changedWords().length && !awayChanged()) return;
+    notice('Your unpublished changes from last time are back. <button id="discard" class="link" type="button">Discard them</button>');
+    $('discard').addEventListener('click', function () {
+      fields.forEach(function (field) { field.input.value = field.before; fit(field.input); });
+      setAway(away);
+      saveDraft();
+      notice('');
+      refresh();
+    });
+  }
 
   // ---------- the main photo ----------
 
@@ -250,9 +303,19 @@
     var alt = node.querySelector('.alt');
     alt.value = item.alt;
     alt.addEventListener('input', function () { item.alt = alt.value; refresh(); });
+    node.querySelector('.to-top').addEventListener('click', function () { moveToTop(item, node); });
     node.querySelector('.remove').addEventListener('click', function () { remove(item, node); });
     node.querySelector('.undo').addEventListener('click', function () { setRemoved(item, node, false); });
     return node;
+  }
+
+  function moveToTop(item, node) {
+    if (busy) return;
+    items.splice(items.indexOf(item), 1);
+    items.unshift(item);
+    grid.insertBefore(node, grid.firstChild);
+    refresh();
+    grid.scrollIntoView({ behavior: 'smooth' });
   }
 
   function remove(item, node) {
@@ -272,6 +335,7 @@
     item.removed = removed;
     node.classList.toggle('removed', removed);
     node.querySelector('.remove').hidden = removed;
+    node.querySelector('.to-top').hidden = removed;
     node.querySelector('.undo').hidden = !removed;
     node.querySelector('.alt').disabled = removed;
     refresh();
@@ -300,6 +364,7 @@
 
   function refresh() {
     var c = changes();
+    if (justPublished && c.any) { justPublished = false; notice(''); }
     var parts = [];
     if (c.mainPhoto) parts.push('main photo');
     if (c.words) parts.push(c.words + (c.words === 1 ? ' text' : ' texts') + ' changed');
@@ -326,7 +391,7 @@
     delay: 220,               // on a phone: hold briefly, so scrolling still works
     delayOnTouchOnly: true,
     touchStartThreshold: 5,
-    filter: '.alt, .remove, .undo',
+    filter: '.alt, .remove, .undo, .to-top',
     preventOnFilter: false,
     ghostClass: 'ghost',
     chosenClass: 'chosen',
@@ -477,11 +542,13 @@
       result.sections.forEach(function (section) { section.fields.forEach(function (field) { saved[field.id] = field.text; }); });
       fields.forEach(function (field) { field.before = field.input.value = saved[field.id]; fit(field.input); });
       setAway(result.notice);
+      saveDraft();
       lock(false);
       busy = false;
       notice(result.changed
         ? 'Published. The site shows the change in about two minutes. <a href="/" target="_blank" rel="noopener">Open the site</a>'
         : 'Nothing needed saving.');
+      justPublished = true;
       refresh();
     }).catch(function (problem) {
       lock(false);

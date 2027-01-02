@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding: 80px 0 120px; } /* keeps a focused box clear of the tabs and publish bar */
 body {
   margin: 0;
   background: var(--peach);
@@ -30,7 +30,7 @@ body {
   padding: 14px 16px;
   border-bottom: 1px solid var(--berry);
 }
-.brand { font-family: 'Viaoda Libre', Georgia, serif; font-size: 22px; color: var(--berry); text-decoration: none; }
+.brand { font-family: 'Viaoda Libre', Georgia, serif; font-size: 22px; color: var(--berry); text-decoration: none; padding: 6px 0; }
 
 main { padding: 20px 16px; max-width: 1100px; margin: 0 auto; }
 main.narrow { max-width: 420px; }
@@ -65,26 +65,32 @@ button { font: inherit; cursor: pointer; }
 .primary:hover { background: var(--berry-dark); }
 .primary:disabled { background: transparent; color: #9b7f78; border-color: #c9a79c; cursor: default; }
 form .primary { width: 100%; margin-top: 16px; }
-.link { background: none; border: 0; padding: 6px 0; color: var(--berry); text-decoration: underline; }
+.link { background: none; border: 0; min-height: 44px; padding: 6px 0; color: var(--berry); text-decoration: underline; }
 .error { color: var(--berry-dark); margin-top: 12px; }
 
 .add { margin: 6px 0 4px; cursor: pointer; }
 
-.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs { display: flex; gap: 8px; position: sticky; top: 0; z-index: 5; margin: -20px -16px 18px; padding: 12px 16px; background: var(--peach); }
 .tabs button { flex: 1; max-width: 200px; min-height: 46px; padding: 8px; background: none; border: 1px solid var(--berry); color: var(--berry-dark); }
 .tabs button[aria-pressed='true'] { background: var(--berry); color: var(--peach); }
 h1.later { margin-top: 36px; }
 .main-photo { max-width: 520px; aspect-ratio: 1536 / 1100; background: var(--peach-deep); border: 1px solid var(--berry); margin-bottom: 8px; }
 .main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .words { max-width: 680px; }
-.words h1:not(:first-child) { margin-top: 40px; }
+.words details { border-top: 1px solid var(--berry); padding-bottom: 8px; }
+.words details:last-child { border-bottom: 1px solid var(--berry); }
+.words summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; font: 24px/1.2 'Viaoda Libre', Georgia, serif; color: var(--berry); }
+.words summary::-webkit-details-marker { display: none; }
+.words summary::after { content: '+'; font-size: 28px; }
+.words details[open] summary::after { content: '–'; }
+.words details[open] { padding-bottom: 24px; }
 .words textarea { display: block; resize: vertical; }
 .words .changed { border-width: 2px; padding: 10px 11px; }
 .dates { display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 14px; }
 .dates > div { flex: 1 1 200px; }
 .dates input { min-height: 48px; -webkit-appearance: none; appearance: none; }
 
-.notice { border: 1px solid var(--berry); background: var(--paper); padding: 12px 14px; margin: 14px 0 0; }
+.notice { flex: 1 0 100%; border: 1px solid var(--berry); background: var(--paper); padding: 10px 14px; margin: 0; }
 .notice a { color: var(--berry); }
 
 .grid {
@@ -105,10 +111,14 @@ h1.later { margin-top: 36px; }
 .badge { position: absolute; left: 8px; top: 8px; background: var(--berry); color: var(--peach); font-size: 13px; padding: 2px 8px; }
 .remove {
   position: absolute; right: 6px; top: 6px;
-  width: 36px; height: 36px; padding: 0;
+  width: 44px; height: 44px; padding: 0;
   background: var(--paper); color: var(--berry-dark);
   border: 1px solid var(--berry); border-radius: 50%;
   font: 22px/1 Georgia, serif;
+}
+.to-top {
+  position: absolute; left: 6px; bottom: 6px; min-height: 44px; padding: 4px 12px;
+  background: var(--paper); color: var(--berry-dark); border: 1px solid var(--berry); font-size: 15px;
 }
 .undo {
   position: absolute; inset: 0; width: 100%;
@@ -123,7 +133,7 @@ h1.later { margin-top: 36px; }
 }
 .card.removed .frame img { filter: grayscale(1); opacity: .45; }
 .card.removed .alt { opacity: .4; }
-.card .alt { border: 0; border-top: 1px solid var(--berry); font-size: 15px; padding: 10px; }
+.card .alt { border: 0; border-top: 1px solid var(--berry); font-size: 16px; padding: 11px 10px; }
 
 /* While dragging */
 .card.ghost { opacity: .35; }
@@ -131,10 +141,10 @@ h1.later { margin-top: 36px; }
 
 .bar {
   position: fixed; left: 0; right: 0; bottom: 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; z-index: 6;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   background: var(--peach);
   border-top: 1px solid var(--berry);
 }
-.summary { margin: 0; color: #5b4a45; }
+.summary { flex: 1; margin: 0; color: #5b4a45; }
 .bar .primary { min-width: 132px; }
