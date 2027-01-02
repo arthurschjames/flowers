@@ -27,7 +27,7 @@ later. The GitHub token expires: note the date and renew it before then.
 ## Shipped
 
 - 2027-01-02: Site editor also changes the words and prices, the main photo and
-  an away notice. Fixed the logo and main photo not loading on phones, and form
+  an away notice, and is built for phones first. Fixed the logo and main photo not loading on phones, and form
   emails naming old prices (Classic was $250 in emails, $215 on the site).
 - 2026-12-29: Spam checks on the inquiry forms (`src/js/forms.js`): hidden trap
   checkbox, 4-second minimum, no links in name or phone fields, blocked names.
